@@ -36,8 +36,8 @@ S4. Verificacion: `prisma validate`, migracion aplicada, `prisma generate`, `npm
 
 ## Tasks
 
-- T1 | S3, S4 | inline | pending | commit: — | PK compuesta de AcademicResult + migracion + init-full.sql
-- T2 | S1, S2, S4 | inline | pending | commit: — | faker + config seed + 01/02/03 + catalogo + verify + README
+- T1 | S3, S4 | inline | done | 6b6ab62 | PK compuesta de AcademicResult + migracion + init-full.sql
+- T2 | S1, S2, S4 | inline | done | fe68dfc | faker + config seed + 01/02/03 + catalogo + verify + README
 
 Forecast de lineas autoras: ~550 (schema/migracion ~40, seeders ~350, catalogo/verify/docs ~160). Estrategia `single-pr` registrada para no bloquear por tamano; no se crea PR.
 
@@ -74,3 +74,9 @@ Ajustar PK a compuesta (recomendado)
 ```
 
 L3: El schema tenia `academic_results_pkey` sobre `enrollment_id` unicamente, lo que impedia varias calificaciones por inscripcion. El usuario autorizo cambiarla a compuesta. No existe servicio de calculo de estado academico en el repo; los seeders entregan datos y un catalogo de escenarios con resultados esperados, sin inventar ese servicio.
+
+L4 (T1, commit 6b6ab62): `prisma validate` OK; `migrate dev` fallo con P3014 (Supabase no permite crear shadow database); se genero la migracion a mano y `prisma migrate deploy` la aplico; `prisma generate` y `npm run typecheck` EXIT=0; assess `medium / under_budget` con `--untracked-scope=exclude`.
+
+L5 (T2): `@faker-js/faker@10.6.0` como devDependency; seeders 01/02/03 con IDs deterministas; `npm run db:seed` dos veces sin cambios de volumen (28 students, 19 courses, 21 offerings, 30 enrollments, 63 exams, 80 grades); `npm run db:verify-seed` 48/48 PASS; `npm run check` EXIT=0 (typecheck, lint, 2 tests). Sin servicio de calculo en produccion: la regla de referencia vive en verify.ts.
+
+L6: Assess de T2: `medium / under_budget` (16 paths, 18637 lineas) con inventario no trackeado `sha256:7ec9a93a...`; sin revision nativa. `package-lock.json` tenia cambios preexistentes en el working tree y quedo incluido en el commit de T2.
