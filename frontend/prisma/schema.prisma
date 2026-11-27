@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Mirrors the existing Supabase public.profiles table.
+/// Ownership is enforced by RLS on auth.uid(), not by this model.
+model Profile {
+  id          String   @id @db.Uuid
+  displayName String?  @map("display_name")
+  avatarUrl   String?  @map("avatar_url")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("profiles")
+}
+
+model Student {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  firstName   String       @map("first_name")
+  lastName    String       @map("last_name")
+  email       String       @unique
+  birthDate   DateTime?    @map("birth_date") @db.Date
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  enrollments Enrollment[]
+
+  @@map("students")
+}
+
+model Course {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code        String           @unique
+  name        String
+  credits     Int              @default(0)
+  description String?
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  offerings   CourseOffering[]
+
+  @@map("courses")
+}
+
+model CourseOffering {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  courseId    String       @map("course_id") @db.Uuid
+  term        String
+  year        Int
+  startDate   DateTime?    @map("start_date") @db.Date
+  endDate     DateTime?    @map("end_date") @db.Date
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  enrollments Enrollment[]
+  exams       Exam[]
+
+  @@unique([courseId, term, year])
+  @@map("course_offerings")
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  WITHDRAWN
+
+  @@map("enrollment_status")
+}
+
+model Enrollment {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studentId        String           @map("student_id") @db.Uuid
+  courseOfferingId String           @map("course_offering_id") @db.Uuid
+  status           EnrollmentStatus @default(ACTIVE)
+  enrolledAt       DateTime         @default(now()) @map("enrolled_at") @db.Timestamptz(6)
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  student          Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseOffering   CourseOffering   @relation(fields: [courseOfferingId], references: [id], onDelete: Cascade)
+  results          AcademicResult[]
+
+  @@unique([studentId, courseOfferingId])
+  @@map("enrollments")
+}
+
+model Exam {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  courseOfferingId String           @map("course_offering_id") @db.Uuid
+  title            String
+  scheduledAt      DateTime?        @map("scheduled_at") @db.Timestamptz(6)
+  weight           Decimal          @default(1) @db.Decimal(5, 2)
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  courseOffering   CourseOffering   @relation(fields: [courseOfferingId], references: [id], onDelete: Cascade)
+  results          AcademicResult[]
+
+  @@map("exams")
+}
+
+model AcademicResult {
+  enrollmentId String     @map("enrollment_id") @db.Uuid
+  examId       String     @map("exam_id") @db.Uuid
+  score        Decimal    @db.Decimal(5, 2)
+  passed       Boolean    @default(false)
+  publishedAt  DateTime?  @map("published_at") @db.Timestamptz(6)
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  exam         Exam       @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@id([enrollmentId, examId])
+  @@map("academic_results")
+}
