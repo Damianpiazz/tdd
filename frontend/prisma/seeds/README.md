@@ -17,7 +17,8 @@ Individual steps are also runnable with `npx tsx prisma/seeds/01_students_and_co
 All IDs are deterministic UUIDs derived from fixture keys (`ids.ts`), so the
 seeders are idempotent and tests can locate rows without reading generated IDs.
 Names, dates, course descriptions and filler grades use `@faker-js/faker` with a
-fixed seed per file (`faker.seed(101)`, `202`, `303`), so reruns produce the same data.
+fixed seed per file (`faker.seed(101)`, `202`, `303`), so scenario values stay
+stable across reruns. Upserts refresh `updatedAt` on existing rows.
 
 ## Scenario map
 

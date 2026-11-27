@@ -1,6 +1,6 @@
 # Seeders académicos numerados
 
-Objective: seeders 01/02/03 con datos deterministas para probar T-01..T-18. Branch: `feat/academic-seeders`. Delivery strategy: `single-pr` (no se abre PR sin pedido explícito). Runner: `npm exec --prefix frontend -- prisma db seed`, verificacion: `npm exec --prefix frontend -- tsx prisma/seeds/verify.ts`, checks: `npm run check --prefix frontend`.
+Objective: seeders 01/02/03 con datos deterministas para probar T-01..T-18. Branch: `feat/academic-seeders`. Delivery strategy: `single-pr` (no se abre PR sin pedido explícito). Runners desde la raiz del repo: `npm --prefix frontend run db:seed` (seed), `npm --prefix frontend run db:verify-seed` (verificacion, 48 checks), `npm --prefix frontend run check` (typecheck + lint + tests). Equivalente entrando en `frontend/`: `npm run db:seed`, `npm run db:verify-seed`, `npm run check`.
 
 ## Specs
 
@@ -32,7 +32,7 @@ T-18	Una materia tiene varias cursadas	Cada cursada mantiene sus evaluaciones
 
 S3. Decision del usuario: "Ajustar PK a compuesta (recomendado)" — "Cambio en schema.prisma + migración nueva: permite varias calificaciones por inscripción y cubre los 18 escenarios sin recortes." Nota: T-09 a T-12 son casos de error; no se persisten datos inválidos, se entregan como fixtures de entrada en el catálogo.
 
-S4. Verificacion: `prisma validate`, migracion aplicada, `prisma generate`, `npm run typecheck`, `npm run lint`, `npm test`, `prisma db seed`, y `tsx prisma/seeds/verify.ts` con un resultado por S#.
+S4. Verificacion desde `frontend/`: `npm exec -- prisma validate`, migracion aplicada, `npm exec -- prisma generate`, `npm run typecheck`, `npm run lint`, `npm test`. Desde la raiz del repo: `npm --prefix frontend run db:seed` y `npm --prefix frontend run db:verify-seed`. `npm exec --prefix frontend -- ...` no cambia el cwd del proceso hijo: documentar los runners con ese prefijo produce un seed silencioso (`No seed command configured`) y un verify con `ERR_MODULE_NOT_FOUND`, por lo que no se usa.
 
 ## Tasks
 
@@ -80,3 +80,5 @@ L4 (T1, commit 6b6ab62): `prisma validate` OK; `migrate dev` fallo con P3014 (Su
 L5 (T2): `@faker-js/faker@10.6.0` como devDependency; seeders 01/02/03 con IDs deterministas; `npm run db:seed` dos veces sin cambios de volumen (28 students, 19 courses, 21 offerings, 30 enrollments, 63 exams, 80 grades); `npm run db:verify-seed` 48/48 PASS; `npm run check` EXIT=0 (typecheck, lint, 2 tests). Sin servicio de calculo en produccion: la regla de referencia vive en verify.ts.
 
 L6: Assess de T2: `medium / under_budget` (16 paths, 18637 lineas) con inventario no trackeado `sha256:7ec9a93a...`; sin revision nativa. `package-lock.json` tenia cambios preexistentes en el working tree y quedo incluido en el commit de T2.
+
+L7: Verificador independiente: S1, S2, S3 met; S4 unmet solo por los runners documentados en el header (`npm exec --prefix frontend -- prisma db seed` hace no-op silencioso con EXIT=0; `npm exec --prefix frontend -- tsx prisma/seeds/verify.ts` falla con ERR_MODULE_NOT_FOUND porque `--prefix` no cambia el cwd). Correccion: documentar `npm --prefix frontend run db:seed`, `npm --prefix frontend run db:verify-seed` y `npm --prefix frontend run check`, todos observados EXIT=0 desde la raiz. README ajustado: los reruns no producen filas identicas, solo `updatedAt` cambia en los upserts. Sin servicio de calificacion en produccion; la regla de referencia sigue viviendo en verify.ts.
