@@ -17,7 +17,7 @@ Branch: `feat/academic-seeders` · Delivery: work-unit commits on this feature b
 ## Tasks
 
 - `T1` — S1-S8 · domain pure function + RED/GREEN cycles · inline · DONE · 13 tests passing · commit: `67357d9`
-- `T2` — S6-S8, S9 · read-only backend service + GET API + integration tests · inline · DONE · 6 tests passing · commit: pending
+- `T2` — S6-S8, S9 · read-only backend service + GET API + integration tests · inline · DONE · 6 tests passing · commit: `9197eb4`
 - `T3` — S1-S9 · frontend screen from OpenPencil design + component tests + repair pre-existing broken imports · inline · commit: pending
 - `T4` — S1-S9 · evidence docs, acceptance matrix, TDD log, browser validation report · inline · commit: pending
 
