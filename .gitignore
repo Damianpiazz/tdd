@@ -7,6 +7,11 @@ node_modules/
 # local environment files
 .env
 .env.*
+!.env.example
 
 # local agent caches
 .atl/
+.engram
+.codegraph/
+.playwright-mcp/
+__pycache__/
