@@ -16,4 +16,10 @@
       "enabled": true
     }
   }
+  ,"agents": {
+    "build": { "color": "#6ea8fe" },
+    "plan": { "color": "#f0a6ca" },
+    "general": { "color": "#9ae6b4" },
+    "explore": { "color": "#f6c36b" }
+  }
 }

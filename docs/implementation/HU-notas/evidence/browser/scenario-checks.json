@@ -1,0 +1,1 @@
+"[\n  {\n    \"email\": \"t06@seed.academy.test\",\n    \"url\": \"http://127.0.0.1:3000/alumnos/ac9d9c43-7de2-5239-8967-e912a839fb55\",\n    \"condition\": \"PENDIENTE\",\n    \"conditionVisible\": true,\n    \"averageLabel\": \"Sin promedio\",\n    \"averageVisible\": true,\n    \"legacyLabelsAbsent\": true,\n    \"pesoColumnAbsent\": true,\n    \"titleVisible\": true\n  }\n]"

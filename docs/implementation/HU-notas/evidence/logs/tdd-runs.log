@@ -1,0 +1,383 @@
+=== RED C1 (S1) 2026-11-27T21:32:43.7575600-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+ �ػ features/evaluations/domain/academic-condition.test.ts (0 test)
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ Failed Suites 1 �Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ
+
+ FAIL  features/evaluations/domain/academic-condition.test.ts [ features/evaluations/domain/academic-condition.test.ts 
+]
+Error: Failed to resolve import "./academic-condition" from "features/evaluations/domain/academic-condition.test.ts". 
+Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Repositorios/tdd/frontend/features/evaluations/domain/academic-condition.test.ts:3:43
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { calculateAcademicCondition } from "./academic-condition";
+     |                                              ^
+  3  |  describe("calculateAcademicCondition", () => {
+  4  |  	it("S1: grades 8 and 8 promote the student", () => {
+ �ػ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8993:39
+ �ػ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8990:14
+ �ػ resolveId node_modules/vite/dist/node/chunks/node.js:27938:18
+ �ػ node_modules/vite/dist/node/chunks/node.js:28037:23
+ �ػ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:28010:4
+ �ػ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8764:14
+ �ػ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19302:26
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ[1/1]�Ļ
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  21:32:45
+   Duration  4.67s (environment 71%, setup 28%, worker 1%, transform 1%)
+
+EXIT=1
+=== GREEN C1 (S1) 2026-11-27T21:33:04.0014285-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:33:05
+   Duration  3.05s (environment 71%, setup 25%, transform 3%, import 1%)
+
+EXIT=0
+=== RED C2 (S2) 2026-11-27T21:33:20.8283007-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+ �ػ features/evaluations/domain/academic-condition.test.ts (2 tests | 1 failed) 14ms
+   �ػ calculateAcademicCondition (2)
+     %� S2: grades 5 and 5 regularize the student 9ms
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ Failed Tests 1 �Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ
+
+ FAIL  features/evaluations/domain/academic-condition.test.ts > calculateAcademicCondition > S2: grades 5 and 5 
+regularize the student
+AssertionError: expected { condition: 'PROMOCIONA', average: 5 } to deeply equal { condition: 'REGULARIZA', average: 5 
+}
+
+- Expected
++ Received
+
+  {
+    "average": 5,
+-   "condition": "REGULARIZA",
++   "condition": "PROMOCIONA",
+  }
+
+ �ػ features/evaluations/domain/academic-condition.test.ts:21:7
+     19|         { examId: "p2", score: 5 },
+     20|       ]),
+     21|     ).toEqual({ condition: "REGULARIZA", average: 5 });
+       |       ^
+     22|   });
+     23| });
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ[1/1]�Ļ
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  21:33:22
+   Duration  3.31s (environment 62%, setup 34%, transform 3%)
+
+EXIT=1
+=== GREEN C2 (S2) 2026-11-27T21:33:39.5775996-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:33:41
+   Duration  4.35s (environment 72%, setup 25%, transform 2%, worker 1%)
+
+EXIT=0
+=== RED C3 (S3) 2026-11-27T21:33:59.0980634-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+ �ػ features/evaluations/domain/academic-condition.test.ts (3 tests | 1 failed) 14ms
+   �ػ calculateAcademicCondition (3)
+     %� S3: grades 2 and 3 leave the student libre 8ms
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ Failed Tests 1 �Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ
+
+ FAIL  features/evaluations/domain/academic-condition.test.ts > calculateAcademicCondition > S3: grades 2 and 3 leave 
+the student libre
+AssertionError: expected { condition: 'PROMOCIONA', �Ǫ(1) } to deeply equal { condition: 'LIBRE', average: 2.5 }
+
+- Expected
++ Received
+
+  {
+    "average": 2.5,
+-   "condition": "LIBRE",
++   "condition": "PROMOCIONA",
+  }
+
+ �ػ features/evaluations/domain/academic-condition.test.ts:30:7
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  21:34:01
+   Duration  4.60s (environment 70%, setup 27%, transform 2%, worker 1%)
+
+     28|         { examId: "p2", score: 3 },
+     29|       ]),
+     30|     ).toEqual({ condition: "LIBRE", average: 2.5 });
+       |       ^
+     31|   });
+     32| });
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ[1/1]�Ļ
+
+EXIT=1
+=== GREEN C3 (S3) 2026-11-27T21:34:18.2548915-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:34:19
+   Duration  3.57s (environment 74%, setup 23%, transform 3%)
+
+EXIT=0
+=== C4-C6 boundary tests added first (S4,S5,S6) 2026-11-27T21:34:39.6543587-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:34:41
+   Duration  3.50s (environment 74%, setup 23%, transform 2%)
+
+EXIT=0
+=== RED C7 (S7) 2026-11-27T21:34:57.8595040-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+ �ػ features/evaluations/domain/academic-condition.test.ts (9 tests | 2 failed) 19ms
+   �ػ calculateAcademicCondition (9)
+     %� S7: a missing grade keeps the condition pending and hides the average 11ms
+     %� S7: no grades at all keeps the condition pending 2ms
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ Failed Tests 2 �Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ
+
+ FAIL  features/evaluations/domain/academic-condition.test.ts > calculateAcademicCondition > S7: a missing grade keeps 
+the condition pending and hides the average
+AssertionError: expected { condition: 'REGULARIZA', average: 5 } to deeply equal { condition: 'PENDIENTE', �Ǫ(1) }
+
+- Expected
++ Received
+
+  {
+-   "average": null,
+-   "condition": "PENDIENTE",
++   "average": 5,
++   "condition": "REGULARIZA",
+  }
+
+ �ػ features/evaluations/domain/academic-condition.test.ts:77:7
+     75|         { examId: "p3", score: 7 },
+     76|       ]),
+     77|     ).toEqual({ condition: "PENDIENTE", average: null });
+       |       ^
+     78|   });
+     79|
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ[1/2]�Ļ
+
+ FAIL  features/evaluations/domain/academic-condition.test.ts > calculateAcademicCondition > S7: no grades at all 
+keeps the condition pending
+AssertionError: expected { condition: 'LIBRE', average: +0 } to deeply equal { condition: 'PENDIENTE', �Ǫ(1) }
+
+- Expected
++ Received
+
+  {
+-   "average": null,
+-   "condition": "PENDIENTE",
++   "average": 0,
++   "condition": "LIBRE",
+  }
+
+ �ػ features/evaluations/domain/academic-condition.test.ts:86:7
+     84|         { examId: "p2", score: null },
+     85|       ]),
+     86|     ).toEqual({ condition: "PENDIENTE", average: null });
+       |       ^
+     87|   });
+     88| });
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ[2/2]�Ļ
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  21:34:59
+   Duration  3.32s (environment 69%, setup 27%, transform 2%, tests 1%)
+
+EXIT=1
+=== GREEN + REFACTOR C7 (S7) 2026-11-27T21:35:24.0676362-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  21:35:26
+   Duration  5.43s (environment 69%, setup 28%, transform 3%, worker 1%)
+
+EXIT=0
+=== RED C8 (S8) 2026-11-27T21:35:52.4957076-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+ �ػ features/evaluations/domain/academic-condition.test.ts (13 tests | 2 failed) 22ms
+   �ػ calculateAcademicCondition (13)
+     %� S8: a grade below 1 has no academic condition 9ms
+     %� S8: a grade above 10 has no academic condition 1ms
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ Failed Tests 2 �Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ
+
+ FAIL  features/evaluations/domain/academic-condition.test.ts > calculateAcademicCondition > S8: a grade below 1 has 
+no academic condition
+AssertionError: expected [Function] to throw an error
+ �ػ features/evaluations/domain/academic-condition.test.ts:111:7
+    109|     expect(() =>
+    110|       calculateAcademicCondition([{ examId: "p1", score: 0.5 }]),
+    111|     ).toThrow(InvalidGradeError);
+       |       ^
+    112|   });
+    113|
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ[1/2]�Ļ
+
+ FAIL  features/evaluations/domain/academic-condition.test.ts > calculateAcademicCondition > S8: a grade above 10 has 
+no academic condition
+AssertionError: expected [Function] to throw an error
+ �ػ features/evaluations/domain/academic-condition.test.ts:117:7
+    115|     expect(() =>
+    116|       calculateAcademicCondition([{ examId: "p1", score: 10.5 }]),
+    117|     ).toThrow(InvalidGradeError);
+       |       ^
+    118|   });
+    119| });
+
+�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ�Ļ[2/2]�Ļ
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  21:35:54
+   Duration  4.50s (environment 64%, setup 32%, transform 2%, tests 1%)
+
+EXIT=1
+=== GREEN + REFACTOR C8 (S8) 2026-11-27T21:36:14.5457644-03:00 ===
+node.exe : npm notice run frontend@0.1.0 test
+En l�nea: 1 Car�cter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\damian\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run frontend@0.1.0 test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run --run features/evaluations/domain/academic-condition.test.ts
+
+ RUN  v5.1.2 C:/Repositorios/tdd/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  21:36:16
+   Duration  3.99s (environment 76%, setup 21%, transform 2%)
+
+EXIT=0
+### T2 C1 RED - S1/S6 report mapping - exit 1 (module missing)
+T2 raw run evidence: docs/implementation/HU-notas/evidence/logs/t2-tdd-runs.log (RED C1, C2, C4; GREEN all; S7/S9 passed on first run).

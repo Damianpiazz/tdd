@@ -1,0 +1,105 @@
+T2 — backend service and GET API (real database)
+Runner: npm --prefix frontend test -- --run <file>
+
+### C1 RED — S1/S6 report mapping
+Command: npm --prefix frontend test -- --run features/evaluations/services/evaluations-report.test.ts
+
+ FAIL  features/evaluations/services/evaluations-report.test.ts [ features/evaluations/services/evaluations-report.test.ts ]
+Error: Failed to resolve import "./evaluations-report" from "features/evaluations/services/evaluations-report.test.ts". Does the file exist?
+
+ Test Files  1 failed (1)
+      Tests  no tests
+Exit code: 1
+
+### C1 GREEN
+Command: npm --prefix frontend test -- --run features/evaluations/services/evaluations-report.test.ts
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+Exit code: 0
+
+### C2 RED — S1/S6 real-database service
+Command: npm --prefix frontend test -- --run features/evaluations/services/evaluations.service.test.ts
+
+ FAIL  features/evaluations/services/evaluations.service.test.ts
+Error: Cannot find module './evaluations.service' imported from C:/Repositorios/tdd/frontend/features/evaluations/services/evaluations.service.test.ts
+
+ Test Files  1 failed (1)
+      Tests  no tests
+Exit code: 1
+
+### C2 failed GREEN — test env did not load .env.local
+Command: npm --prefix frontend test -- --run features/evaluations/services/evaluations.service.test.ts
+
+ FAIL  features/evaluations/services/evaluations.service.test.ts
+Error: DATABASE_URL is not set
+ ❯ createPrismaClient lib/prisma.ts:10:11
+
+ Test Files  1 failed (1)
+      Tests  no tests
+Exit code: 1
+
+Diagnosis: @next/env skips .env.local when NODE_ENV=test. Fixed in tests/setup.ts by loading env with NODE_ENV temporarily set to development, then restoring the original descriptor.
+
+### C2 GREEN
+Command: npm --prefix frontend test -- --run features/evaluations/services/evaluations.service.test.ts
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+Exit code: 0
+
+### Refactor — move Zod query schema to the pure report module
+Command: npm --prefix frontend test -- --run features/evaluations/services
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+Exit code: 0
+
+### C3 — S7 pending enrollment from real database (first run passed; no observable RED)
+Command: npm --prefix frontend test -- --run features/evaluations/services/evaluations.service.test.ts -t "S7"
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+Exit code: 0
+
+### C4 RED — GET /api/evaluations missing
+Command: npm --prefix frontend test -- --run app/api/evaluations/route.test.ts
+
+ FAIL  app/api/evaluations/route.test.ts
+Error: Cannot find module '/app/api/evaluations/route' imported from C:/Repositorios/tdd/frontend/app/api/evaluations/route.test.ts
+
+ Test Files  1 failed (1)
+      Tests  no tests
+Exit code: 1
+
+### C4 GREEN — valid query 200 and invalid studentId 400
+Command: npm --prefix frontend test -- --run app/api/evaluations/route.test.ts
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+Exit code: 0
+
+### C5 — S9 student list from real database (first run passed; no observable RED)
+Command: npm --prefix frontend test -- --run features/evaluations/services/evaluations.service.test.ts -t "S9"
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+Exit code: 0
+
+### Full suite after T2
+Command: npm --prefix frontend test -- --run
+
+ Test Files  4 passed (4)
+      Tests  19 passed (19)
+Exit code: 0
+
+### Typecheck after T2
+Command: npm --prefix frontend run typecheck
+app/page.tsx(2,28): error TS2307: Cannot find module '@/features/status/components/status-card' or its corresponding type declarations.
+Exit code: 1
+Pre-existing broken import reserved for T3.
+
+### Lint after T2
+Command: npm --prefix frontend run lint
+(no output)
+Exit code: 0

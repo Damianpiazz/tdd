@@ -1,12 +1,26 @@
 {
   "version": 2,
   "skills": {
+    "agent-ops-cicd-github": {
+      "source": "ruvnet/ruflo",
+      "commit": "df1204f53829568e59da0f69f637bd97905f4b24",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/agent-ops-cicd-github/SKILL.md",
+      "computedHash": "a93ae154f15593762bc747a57ed9c36b46407d65ad030db9d6dae7b8fc2663cc"
+    },
     "anti-ui-slop": {
       "source": "github/awesome-copilot",
       "commit": "93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf",
       "sourceType": "github",
       "skillPath": "skills/anti-ui-slop/SKILL.md",
       "computedHash": "f73b0ed4a73238a0490ed147503ac259ec37675029517a5ecc4b38b5465a19b2"
+    },
+    "git-workflow": {
+      "source": "affaan-m/ECC",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "sourceType": "github",
+      "skillPath": "skills/git-workflow/SKILL.md",
+      "computedHash": "5244c5e60bebea38bea18fb0970ccdb9f650eb2d44b164ac26775d62efadb547"
     },
     "linting-neostandard-eslint9": {
       "source": "mcollina/skills",
@@ -42,6 +56,20 @@
       "sourceType": "github",
       "skillPath": "skills/nextjs-supabase-auth/SKILL.md",
       "computedHash": "5eeba06001e2f1276b5532a24eefbbecd4c35be57a9517adf7366c9b2f9f01ef"
+    },
+    "open-pencil": {
+      "source": "open-pencil/skills",
+      "commit": "0d850d25f0ccd2066ad47877bd5884e6f433dbd0",
+      "sourceType": "github",
+      "skillPath": "skills/open-pencil/SKILL.md",
+      "computedHash": "e224376a2309adee8a0b6c9a44308dab4866bc0c599a736adb716a4b84dcdbf3"
+    },
+    "openpencil-design": {
+      "source": "ZSeven-W/openpencil-skill",
+      "commit": "4d5d67102a1f18484cf68471ca1ebbfa202abce4",
+      "sourceType": "github",
+      "skillPath": "skills/openpencil-design/SKILL.md",
+      "computedHash": "9eac22c1fb349440952c2fd8a21ba0e30485f07ecbdf89807d50de05bea0e3d5"
     },
     "prisma-cli": {
       "source": "prisma/skills",
