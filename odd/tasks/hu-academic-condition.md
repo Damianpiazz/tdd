@@ -1,6 +1,6 @@
 # HU — Calcular la condición académica
 
-Branch: `feat/academic-seeders` · Delivery: work-unit commits on this feature branch (push/PR are user decisions) · Runner: `npm --prefix frontend test -- --run <file>` / `npm --prefix frontend run typecheck` / `npm --prefix frontend run lint`
+Branch: `feature/academic-condition` · Delivery: work-unit commits on this feature branch (push/PR are user decisions) · Runner: `npm --prefix frontend test -- --run <file>` / `npm --prefix frontend run typecheck` / `npm --prefix frontend run lint`
 
 ## Specs
 
@@ -19,7 +19,7 @@ Branch: `feat/academic-seeders` · Delivery: work-unit commits on this feature b
 - `T1` — S1-S8 · domain pure function + RED/GREEN cycles · inline · DONE · 13 tests passing · commit: `67357d9`
 - `T2` — S6-S8, S9 · read-only backend service + GET API + integration tests · inline · DONE · 6 tests passing · commit: `9197eb4`
 - `T3` — S1-S9 · frontend screen from OpenPencil design + component tests + repair pre-existing broken imports · inline · DONE · 5 component tests, 24 tests acumulados · commit: `37d9749`
-- `T4` — S1-S9 · evidence docs, acceptance matrix, TDD log, browser validation report + Suspense stabilization · inline · DONE · commit: pending
+- `T4` — S1-S9 · evidence docs, acceptance matrix, TDD log, browser validation report + Suspense stabilization · inline · DONE · commit: `b050b45`
 
 Route evidence: mapping delegated to read-only explorer (`ses_de0730cf4ffesMkQbocLJHUyGq`); no writer trigger (single-threaded inline work, no parallel disjoint units, context backstop not reached); domain/backend/frontend writes stay inline. High-risk list: none fired (new files only, no existing public API changes, no data migration, no auth/concurrency changes); verification stays inline per tier, with a final full check.
 
@@ -39,4 +39,6 @@ Route evidence: mapping delegated to read-only explorer (`ses_de0730cf4ffesMkQbo
 
 **L7** (2026-11-27): Validación real en navegador. Flujo `/alumnos → /alumnos/9a42ab61-daf4-5c56-8f9f-e829bcac445f`: `PROMOCIONA`, `8.00`, `3 / 3`, notas `8, 8, 8`. API real confirmó T-03 `REGULARIZA` `5.99`, T-05 `LIBRE` `3.99`, T-07 y T-06 `PENDIENTE` sin promedio. No aparecieron `APRUEBA`, `RECUPERA`, `NO APRUEBA` ni la columna `Peso`. Los warnings de Next.js dev por datos no cacheados se resolvieron envolviendo las lecturas en `<Suspense>` en `frontend/app/alumnos/[studentId]/page.tsx` y `frontend/app/alumnos/page.tsx`; no se usó `instant = false`. Consola final: `Total messages: 6 (Errors: 0, Warnings: 0)`.
 
-**L8** (2026-11-27): T4 cerrado en contenido con documentos de evidencia en `docs/implementation/HU-notas/`: `README.md`, `acceptance-criteria-matrix.md`, `tdd-log.md`, `test-results.md`, `lint-results.md` y `browser-test-results.md`. Verificación final: suite 5 archivos / 24 tests exit 0; typecheck exit 0; lint exit 0 sin advertencias; build exit 0; `db:check` `{"connected":true,"profiles":0}` exit 0; `db:verify-seed` `48/48 checks passed` exit 0. Limitaciones registradas: sin configuración/dependencia de Prettier y sin archivo de trace de Playwright; push, PR, revisión y merge quedan como decisiones del usuario. Commit final: pendiente hasta completar el work unit.
+**L8** (2026-11-27): T4 cerrado en contenido con documentos de evidencia en `docs/implementation/HU-notas/`: `README.md`, `acceptance-criteria-matrix.md`, `tdd-log.md`, `test-results.md`, `lint-results.md` y `browser-test-results.md`. Verificación final: suite 5 archivos / 24 tests exit 0; typecheck exit 0; lint exit 0 sin advertencias; build exit 0; `db:check` `{"connected":true,"profiles":0}` exit 0; `db:verify-seed` `48/48 checks passed` exit 0. Limitaciones registradas: sin configuración/dependencia de Prettier y sin archivo de trace de Playwright; push, PR, revisión y merge quedan como decisiones del usuario. Commit final: `b050b45`.
+
+**L9** (2026-11-27): Revisión nativa cerrada para el work unit `b050b45`: linaje `review-dd5c08e1973f3357`, tres lentes admitidos (`review-resilience`, `review-readability`, `review-reliability`), estado `approved` y autoridad quemada con `gentle-ai.review-acknowledged/v1`. No hubo bloqueantes ni correcciones. Hallazgos informativos para trabajo posterior: `R4-01`/`R3-3` (catch sin logging en `frontend/app/alumnos/page.tsx:46-50`), `R3-1` (sin tests automáticos para estados de error/vacío del listado), `R3-2` (sin test del fallback de Suspense en la rama de detalle) y `R2-json-evidence-encoding` (JSON de evidencia codificado dos veces). Push, PR, cierre de revisión y merge siguen siendo decisiones del usuario.
