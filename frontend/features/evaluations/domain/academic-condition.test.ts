@@ -51,6 +51,16 @@ describe("calculateAcademicCondition", () => {
     ).toEqual({ condition: "REGULARIZA", average: 4 });
   });
 
+  it("promotion requires every partial to be at least 6", () => {
+    expect(
+      calculateAcademicCondition([
+        { examId: "p1", score: 10 },
+        { examId: "p2", score: 10 },
+        { examId: "p3", score: 4 },
+      ]),
+    ).toEqual({ condition: "REGULARIZA", average: 8 });
+  });
+
   it("S6: the average is the arithmetic mean of every grade", () => {
     expect(
       calculateAcademicCondition([

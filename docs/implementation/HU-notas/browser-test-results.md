@@ -69,3 +69,15 @@ evidence/browser/pendiente-snapshot.yml
 ```
 
 No se guardó un archivo de trace de Playwright; la evidencia conservada son screenshots, snapshots accesibles, logs de consola y respuestas JSON.
+
+## Regla nueva: ningún parcial menor a 6
+
+Verificación sobre `/alumnos/f9b90aa4-d5ad-528b-83a3-4827727305e1` (fixture T-16), con datos reales de Prisma y una nota cambiada temporalmente en la base; la nota se restauró al final.
+
+| Momento | Notas | Condición observada | Promedio observado | Explicación observada |
+| --- | --- | --- | --- | --- |
+| Baseline | `10, 8, 6` | `PROMOCIONA` | `8.00` | `Promedio de 8.00. Igual o superior a 6.` |
+| E2 cambiado de `8` a `4` | `10, 4, 6` | `REGULARIZA` | `6.67` | `Promedio de 6.67. No promociona: promedio inferior a 6 o algún parcial inferior a 6.` |
+| Restaurado | `10, 8, 6` | `PROMOCIONA` | `8.00` | `Promedio de 8.00. Igual o superior a 6.` |
+
+La consola del browser quedó en `Total messages: 2 (Errors: 0, Warnings: 0)`. El cambio temporal en DB fue `E2: 8 → 4 → 8`, con `passed` recalculado como `true → false → true`; no quedó ningún dato modificado.

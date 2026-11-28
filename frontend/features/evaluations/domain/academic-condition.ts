@@ -40,8 +40,12 @@ export function calculateAcademicCondition(
   const gradedScores = scores.filter((score): score is number => score !== null);
   const average =
     gradedScores.reduce((total, score) => total + score, 0) / gradedScores.length;
-  const condition =
-    average >= 6 ? "PROMOCIONA" : average >= 4 ? "REGULARIZA" : "LIBRE";
+  const canPromote = average >= 6 && gradedScores.every((score) => score >= 6);
+  const condition = canPromote
+    ? "PROMOCIONA"
+    : average >= 4
+      ? "REGULARIZA"
+      : "LIBRE";
 
   return { condition, average };
 }

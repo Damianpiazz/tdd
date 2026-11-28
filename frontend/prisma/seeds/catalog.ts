@@ -178,7 +178,7 @@ export const SCENARIOS: ScenarioFixture[] = [
     scores: [4, 4, 4],
     expectedAverage: 4,
     expectedStatus: "REGULARIZA",
-    note: "Cambiar E1 de 4 a 10 deja promedio 6 y el resultado pasa a PROMOCIONA.",
+    note: "Cambiar E1 de 4 a 10 deja promedio 6, pero con parciales 4 sigue REGULARIZA.",
   },
   {
     id: "T-16",
@@ -353,10 +353,10 @@ export const STUDENTS: string[] = Array.from(
   new Set([...SCENARIOS.map((scenario) => scenario.student), ...FILLER_STUDENT_KEYS]),
 );
 
-/** Reference rule derived from the user's boundary cases; used only by verify.ts. */
-export function statusForAverage(average: number | null): Status {
+/** Reference rule derived from the HU boundary cases; used only by verify.ts. */
+export function statusForAverage(average: number | null, scores: number[] = []): Status {
   if (average === null) return "PENDIENTE";
-  if (average >= 6) return "PROMOCIONA";
+  if (average >= 6 && scores.every((score) => score >= 6)) return "PROMOCIONA";
   if (average >= 4) return "REGULARIZA";
   return "LIBRE";
 }

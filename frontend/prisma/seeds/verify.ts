@@ -49,7 +49,8 @@ async function verify(): Promise<void> {
     const average = scores.length
       ? scores.reduce((sum, score) => sum + score, 0) / scores.length
       : null;
-    const status = complete && average !== null ? statusForAverage(average) : "PENDIENTE";
+    const status =
+      complete && average !== null ? statusForAverage(average, scores) : "PENDIENTE";
 
     const scoresMatch =
       scores.length === expectedScores.length &&

@@ -9,6 +9,7 @@ Como docente, quiero que el sistema calcule la condición académica de un estud
 - [ ] ✓ 2, 3 → LIBRE
 - [ ] ✓ 6, 6 → PROMOCIONA
 - [ ] ✓ 4, 4 → REGULARIZA
+- [ ] Para promocionar, ningún parcial puede ser menor a 6
 - [ ] Con todas las evaluaciones calificadas, el promedio es la media aritmética de las notas.
 - [ ] Si falta calificar alguna evaluación, la condición es PENDIENTE y no se calcula el promedio.
 
@@ -16,8 +17,8 @@ Como docente, quiero que el sistema calcule la condición académica de un estud
 
 | Promedio | Condición |
 | --- | --- |
-| `>= 6` | PROMOCIONA |
-| `>= 4` | REGULARIZA |
+| `>= 6` y ningún parcial menor a 6 | PROMOCIONA |
+| `>= 4` y no promociona | REGULARIZA |
 | `< 4` | LIBRE |
 | Falta alguna nota | PENDIENTE |
 

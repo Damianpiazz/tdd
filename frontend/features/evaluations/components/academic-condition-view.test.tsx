@@ -52,6 +52,14 @@ describe("AcademicConditionView", () => {
     expect(screen.getByText("5.00")).toBeInTheDocument();
   });
 
+  it("explains regularization caused by a partial below 6", () => {
+    renderWithProviders(<AcademicConditionView item={itemWithScores([10, 10, 4])} />);
+
+    expect(screen.getByText("REGULARIZA")).toBeInTheDocument();
+    expect(screen.getByText("8.00")).toBeInTheDocument();
+    expect(screen.getByText(/algún parcial inferior a 6/i)).toBeInTheDocument();
+  });
+
   it("renders LIBRE with the average from the backend report", () => {
     renderWithProviders(<AcademicConditionView item={itemWithScores([2, 3])} />);
 

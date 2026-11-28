@@ -38,7 +38,7 @@ const EXPLANATIONS: Record<AcademicCondition, (average: number | null) => string
   PROMOCIONA: (average) =>
     `Promedio de ${formatAverage(average)}. Igual o superior a 6.`,
   REGULARIZA: (average) =>
-    `Promedio de ${formatAverage(average)}. Igual o superior a 4 e inferior a 6.`,
+    `Promedio de ${formatAverage(average)}. No promociona: promedio inferior a 6 o algún parcial inferior a 6.`,
   LIBRE: (average) =>
     `Promedio de ${formatAverage(average)}. Inferior a 4.`,
   PENDIENTE: () =>

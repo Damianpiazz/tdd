@@ -44,6 +44,15 @@ Resultado T3: 24 tests acumulados. Commit `37d9749`.
 | Verificación del cambio | Suite completa `24 passed`, typecheck `0`, lint `0`, build `0`, DB `connected` y `48/48` |
 | Browser | Flujo real y escenarios confirmados; consola final `0` errores y `0` warnings |
 
+## T5 — regla nueva de promoción
+
+| Ciclo | Spec | RED observado | GREEN | Refactor |
+| --- | --- | --- | --- | --- |
+| Dominio | S10 | `AssertionError: expected { condition: 'PROMOCIONA', average: 8 } to deeply equal { condition: 'REGULARIZA', average: 8 }`, exit `1` | `14 passed`, exit `0` | — |
+| Componente | S10 | `TestingLibraryElementError: Unable to find an element with the text: /algún parcial inferior a 6/i`, exit `1` | `6 passed`, exit `0` | — |
+
+Resultado T5: 26 tests acumulados. No se agregó una regresión artificial; ambos RED surgieron de escribir primero el test de la regla nueva.
+
 ## Regla aplicada
 
 Cuando un caso pasó en la primera ejecución, se registró honestamente como **sin RED observable**; no se introducen regresiones artificiales para simular TDD. Los casos C4/C5/C6 de T1 y C3/C5 de T2 están en esa condición y sus tests permanecen intactos.
