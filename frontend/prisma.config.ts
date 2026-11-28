@@ -1,5 +1,5 @@
 import { loadEnvConfig } from "@next/env";
-import { defineConfig, env } from "prisma/config";
+import { defineConfig } from "prisma/config";
 
 loadEnvConfig(process.cwd());
 
@@ -10,6 +10,6 @@ export default defineConfig({
     seed: "tsx prisma/seeds/index.ts",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    url: process.env.DATABASE_URL,
   },
 });
