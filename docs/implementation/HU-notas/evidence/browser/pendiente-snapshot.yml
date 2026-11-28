@@ -1,0 +1,94 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - generic [ref=f4e4]:
+        - link "tdd" [ref=f4e5] [cursor=pointer]:
+          - /url: /
+        - navigation [ref=f4e6]:
+          - link "Alumnos" [ref=f4e7] [cursor=pointer]:
+            - /url: /alumnos
+      - button "Toggle theme" [ref=f4e8]
+  - main [ref=f4e10]:
+    - generic [ref=f4e12]:
+      - paragraph [ref=f4e13]: Inicio / Alumnos / Evaluación académica
+      - generic [ref=f4e14]:
+        - heading "Evaluación académica" [level=1] [ref=f4e15]
+        - paragraph [ref=f4e16]: Consultá las calificaciones y la condición académica calculada.
+    - region "Materia" [ref=f4e17]:
+      - generic [ref=f4e18]:
+        - heading "Materia" [level=2] [ref=f4e19]
+        - paragraph [ref=f4e20]: Literatura · SEED-T07
+      - generic [ref=f4e21]:
+        - heading "Cursada" [level=2] [ref=f4e22]
+        - paragraph [ref=f4e23]: 1 · 2025
+      - generic [ref=f4e24]:
+        - heading "Estudiante" [level=2] [ref=f4e25]
+        - paragraph [ref=f4e26]: Donnie Prohaska
+    - generic [ref=f4e27]:
+      - generic [ref=f4e28]:
+        - region "Evaluaciones" [ref=f4e29]:
+          - generic [ref=f4e30]:
+            - heading "Evaluaciones" [level=2] [ref=f4e31]
+            - paragraph [ref=f4e32]: Literatura · 1 de 3 calificadas
+          - table [ref=f4e34]:
+            - rowgroup [ref=f4e35]:
+              - row [ref=f4e36]:
+                - columnheader "Evaluación" [ref=f4e37]
+                - columnheader "Calificación" [ref=f4e38]
+                - columnheader "Estado" [ref=f4e39]
+            - rowgroup [ref=f4e40]:
+              - row [ref=f4e41]:
+                - cell "Evaluación 1" [ref=f4e42]
+                - cell "7" [ref=f4e43]
+                - cell "Calificado" [ref=f4e44]
+              - row [ref=f4e46]:
+                - cell "Evaluación 2" [ref=f4e47]
+                - cell "—" [ref=f4e48]
+                - cell "Pendiente" [ref=f4e49]
+              - row [ref=f4e51]:
+                - cell "Evaluación 3" [ref=f4e52]
+                - cell "—" [ref=f4e53]
+                - cell "Pendiente" [ref=f4e54]
+        - region "Ficha del estudiante" [ref=f4e56]:
+          - heading "Ficha del estudiante" [level=2] [ref=f4e57]
+          - generic [ref=f4e58]:
+            - generic [aria-hidden] [ref=f4e59]: DP
+            - generic [ref=f4e60]:
+              - paragraph [ref=f4e61]: Donnie Prohaska
+              - paragraph [ref=f4e62]: t07@seed.academy.test
+      - generic [ref=f4e63]:
+        - region "CONDICIÓN ACADÉMICA" [ref=f4e64]:
+          - heading "CONDICIÓN ACADÉMICA" [level=2] [ref=f4e67]
+          - paragraph [ref=f4e68]: PENDIENTE
+          - paragraph [ref=f4e69]: Evaluación incompleta
+        - region "Detalle del resultado" [ref=f4e70]:
+          - heading "Detalle del resultado" [level=2] [ref=f4e71]
+          - generic [ref=f4e72]:
+            - paragraph [ref=f4e73]: Promedio calculado
+            - paragraph [ref=f4e74]: Sin promedio
+          - generic [ref=f4e75]:
+            - paragraph [ref=f4e76]:
+              - text: Evaluaciones calificadas
+              - generic [ref=f4e77]: 1 / 3
+            - paragraph [ref=f4e78]:
+              - text: Evaluaciones pendientes
+              - generic [ref=f4e79]: "2"
+          - paragraph [ref=f4e80]: Falta calificar alguna evaluación. El promedio no se calcula.
+        - region "Datos de la cursada" [ref=f4e81]:
+          - heading "Datos de la cursada" [level=2] [ref=f4e82]
+          - generic [ref=f4e83]:
+            - generic [ref=f4e84]:
+              - term [ref=f4e85]: Materia
+              - definition [ref=f4e86]: Literatura
+            - generic [ref=f4e87]:
+              - term [ref=f4e88]: Código
+              - definition [ref=f4e89]: SEED-T07
+            - generic [ref=f4e90]:
+              - term [ref=f4e91]: Período
+              - definition [ref=f4e92]: 1 · 2025
+  - contentinfo [ref=f4e93]:
+    - generic [ref=f4e94]: Built with Next.js App Router.
+  - region "Notifications alt+T"
+  - button "Open Tanstack query devtools" [ref=f4e145] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f4e199] [cursor=pointer]
+  - alert [ref=f4e203]

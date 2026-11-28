@@ -1,0 +1,102 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - link "tdd" [ref=e5] [cursor=pointer]:
+          - /url: /
+        - navigation [ref=e6]:
+          - link "Alumnos" [ref=e7] [cursor=pointer]:
+            - /url: /alumnos
+      - button "Toggle theme" [ref=e8]
+  - main [ref=e315]:
+    - generic [ref=e317]:
+      - paragraph [ref=e318]: Inicio / Alumnos / Evaluación académica
+      - generic [ref=e319]:
+        - heading "Evaluación académica" [level=1] [ref=e320]
+        - paragraph [ref=e321]: Consultá las calificaciones y la condición académica calculada.
+    - region "Materia" [ref=e322]:
+      - generic [ref=e323]:
+        - heading "Materia" [level=2] [ref=e324]
+        - paragraph [ref=e325]: Álgebra · SEED-T01
+      - generic [ref=e326]:
+        - heading "Cursada" [level=2] [ref=e327]
+        - paragraph [ref=e328]: 1 · 2025
+      - generic [ref=e329]:
+        - heading "Estudiante" [level=2] [ref=e330]
+        - paragraph [ref=e331]: Alexander Skiles
+    - generic [ref=e332]:
+      - generic [ref=e333]:
+        - region "Evaluaciones" [ref=e334]:
+          - generic [ref=e335]:
+            - heading "Evaluaciones" [level=2] [ref=e336]
+            - paragraph [ref=e337]: Álgebra · 3 de 3 calificadas
+          - table [ref=e339]:
+            - rowgroup [ref=e340]:
+              - row [ref=e341]:
+                - columnheader "Evaluación" [ref=e342]
+                - columnheader "Calificación" [ref=e343]
+                - columnheader "Estado" [ref=e344]
+            - rowgroup [ref=e345]:
+              - row [ref=e346]:
+                - cell "Evaluación 1" [ref=e347]
+                - cell "8" [ref=e348]
+                - cell "Calificado" [ref=e349]
+              - row [ref=e351]:
+                - cell "Evaluación 2" [ref=e352]
+                - cell "8" [ref=e353]
+                - cell "Calificado" [ref=e354]
+              - row [ref=e356]:
+                - cell "Evaluación 3" [ref=e357]
+                - cell "8" [ref=e358]
+                - cell "Calificado" [ref=e359]
+        - region "Ficha del estudiante" [ref=e361]:
+          - heading "Ficha del estudiante" [level=2] [ref=e362]
+          - generic [ref=e363]:
+            - generic [aria-hidden] [ref=e364]: AS
+            - generic [ref=e365]:
+              - paragraph [ref=e366]: Alexander Skiles
+              - paragraph [ref=e367]: t01@seed.academy.test
+      - generic [ref=e368]:
+        - region "CONDICIÓN ACADÉMICA" [ref=e369]:
+          - heading "CONDICIÓN ACADÉMICA" [level=2] [ref=e372]
+          - paragraph [ref=e373]: PROMOCIONA
+          - paragraph [ref=e374]: Evaluación completada
+        - region "Detalle del resultado" [ref=e375]:
+          - heading "Detalle del resultado" [level=2] [ref=e376]
+          - generic [ref=e377]:
+            - paragraph [ref=e378]: Promedio calculado
+            - paragraph [ref=e379]: 8.00/ 10
+          - generic [ref=e380]:
+            - paragraph [ref=e381]:
+              - text: Evaluaciones calificadas
+              - generic [ref=e382]: 3 / 3
+            - paragraph [ref=e383]:
+              - text: Evaluaciones pendientes
+              - generic [ref=e384]: "0"
+          - paragraph [ref=e385]: Promedio de 8.00. Igual o superior a 6.
+        - region "Datos de la cursada" [ref=e386]:
+          - heading "Datos de la cursada" [level=2] [ref=e387]
+          - generic [ref=e388]:
+            - generic [ref=e389]:
+              - term [ref=e390]: Materia
+              - definition [ref=e391]: Álgebra
+            - generic [ref=e392]:
+              - term [ref=e393]: Código
+              - definition [ref=e394]: SEED-T01
+            - generic [ref=e395]:
+              - term [ref=e396]: Período
+              - definition [ref=e397]: 1 · 2025
+  - contentinfo [ref=e195]:
+    - generic [ref=e196]: Built with Next.js App Router.
+  - region "Notifications alt+T"
+  - button "Open Tanstack query devtools" [ref=e247] [cursor=pointer]
+  - generic [ref=e300] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e301]
+    - generic [ref=e406]:
+      - button "Open issues overlay" [ref=e407]:
+        - generic [ref=e408]:
+          - generic [aria-hidden] [ref=e409]: "0"
+          - generic [ref=e410]: "1"
+        - generic [ref=e411]: Insight
+      - button "Collapse issues badge" [ref=e412]
+  - alert [ref=e305]: Evaluación académica

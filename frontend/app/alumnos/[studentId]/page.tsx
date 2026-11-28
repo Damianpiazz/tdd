@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { AcademicConditionView } from "@/features/evaluations/components/academic-condition-view";
 import { getAcademicConditionReport } from "@/features/evaluations/services/evaluations.service";
 
@@ -9,7 +11,23 @@ interface StudentEvaluationPageProps {
   params: Promise<{ studentId: string }>;
 }
 
-export default async function StudentEvaluationPage({
+function EvaluationLoading() {
+  return (
+    <main className="mx-auto flex w-full max-w-3xl flex-1 items-center justify-center px-6 py-16">
+      <p className="text-sm text-slate-500">Cargando evaluación académica…</p>
+    </main>
+  );
+}
+
+export default function StudentEvaluationPage(props: StudentEvaluationPageProps) {
+  return (
+    <Suspense fallback={<EvaluationLoading />}>
+      <StudentEvaluationContent {...props} />
+    </Suspense>
+  );
+}
+
+async function StudentEvaluationContent({
   params,
 }: StudentEvaluationPageProps) {
   const { studentId } = await params;

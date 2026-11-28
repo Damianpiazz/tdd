@@ -1,0 +1,94 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - generic [ref=f1e4]:
+        - link "tdd" [ref=f1e5] [cursor=pointer]:
+          - /url: /
+        - navigation [ref=f1e6]:
+          - link "Alumnos" [ref=f1e7] [cursor=pointer]:
+            - /url: /alumnos
+      - button "Toggle theme" [ref=f1e8]
+  - main [ref=f1e123]:
+    - generic [ref=f1e125]:
+      - paragraph [ref=f1e126]: Inicio / Alumnos / Evaluación académica
+      - generic [ref=f1e127]:
+        - heading "Evaluación académica" [level=1] [ref=f1e128]
+        - paragraph [ref=f1e129]: Consultá las calificaciones y la condición académica calculada.
+    - region "Materia" [ref=f1e130]:
+      - generic [ref=f1e131]:
+        - heading "Materia" [level=2] [ref=f1e132]
+        - paragraph [ref=f1e133]: Álgebra · SEED-T01
+      - generic [ref=f1e134]:
+        - heading "Cursada" [level=2] [ref=f1e135]
+        - paragraph [ref=f1e136]: 1 · 2025
+      - generic [ref=f1e137]:
+        - heading "Estudiante" [level=2] [ref=f1e138]
+        - paragraph [ref=f1e139]: Alexander Skiles
+    - generic [ref=f1e140]:
+      - generic [ref=f1e141]:
+        - region "Evaluaciones" [ref=f1e142]:
+          - generic [ref=f1e143]:
+            - heading "Evaluaciones" [level=2] [ref=f1e144]
+            - paragraph [ref=f1e145]: Álgebra · 3 de 3 calificadas
+          - table [ref=f1e147]:
+            - rowgroup [ref=f1e148]:
+              - row [ref=f1e149]:
+                - columnheader "Evaluación" [ref=f1e150]
+                - columnheader "Calificación" [ref=f1e151]
+                - columnheader "Estado" [ref=f1e152]
+            - rowgroup [ref=f1e153]:
+              - row [ref=f1e154]:
+                - cell "Evaluación 1" [ref=f1e155]
+                - cell "8" [ref=f1e156]
+                - cell "Calificado" [ref=f1e157]
+              - row [ref=f1e159]:
+                - cell "Evaluación 2" [ref=f1e160]
+                - cell "8" [ref=f1e161]
+                - cell "Calificado" [ref=f1e162]
+              - row [ref=f1e164]:
+                - cell "Evaluación 3" [ref=f1e165]
+                - cell "8" [ref=f1e166]
+                - cell "Calificado" [ref=f1e167]
+        - region "Ficha del estudiante" [ref=f1e169]:
+          - heading "Ficha del estudiante" [level=2] [ref=f1e170]
+          - generic [ref=f1e171]:
+            - generic [aria-hidden] [ref=f1e172]: AS
+            - generic [ref=f1e173]:
+              - paragraph [ref=f1e174]: Alexander Skiles
+              - paragraph [ref=f1e175]: t01@seed.academy.test
+      - generic [ref=f1e176]:
+        - region "CONDICIÓN ACADÉMICA" [ref=f1e177]:
+          - heading "CONDICIÓN ACADÉMICA" [level=2] [ref=f1e180]
+          - paragraph [ref=f1e181]: PROMOCIONA
+          - paragraph [ref=f1e182]: Evaluación completada
+        - region "Detalle del resultado" [ref=f1e183]:
+          - heading "Detalle del resultado" [level=2] [ref=f1e184]
+          - generic [ref=f1e185]:
+            - paragraph [ref=f1e186]: Promedio calculado
+            - paragraph [ref=f1e187]: 8.00/ 10
+          - generic [ref=f1e188]:
+            - paragraph [ref=f1e189]:
+              - text: Evaluaciones calificadas
+              - generic [ref=f1e190]: 3 / 3
+            - paragraph [ref=f1e191]:
+              - text: Evaluaciones pendientes
+              - generic [ref=f1e192]: "0"
+          - paragraph [ref=f1e193]: Promedio de 8.00. Igual o superior a 6.
+        - region "Datos de la cursada" [ref=f1e194]:
+          - heading "Datos de la cursada" [level=2] [ref=f1e195]
+          - generic [ref=f1e196]:
+            - generic [ref=f1e197]:
+              - term [ref=f1e198]: Materia
+              - definition [ref=f1e199]: Álgebra
+            - generic [ref=f1e200]:
+              - term [ref=f1e201]: Código
+              - definition [ref=f1e202]: SEED-T01
+            - generic [ref=f1e203]:
+              - term [ref=f1e204]: Período
+              - definition [ref=f1e205]: 1 · 2025
+  - contentinfo [ref=f1e12]:
+    - generic [ref=f1e13]: Built with Next.js App Router.
+  - region "Notifications alt+T"
+  - button "Open Tanstack query devtools" [ref=f1e64] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f1e118] [cursor=pointer]
+  - alert [ref=f1e122]
