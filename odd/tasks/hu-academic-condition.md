@@ -16,8 +16,8 @@ Branch: `feat/academic-seeders` · Delivery: work-unit commits on this feature b
 
 ## Tasks
 
-- `T1` — S1-S8 · domain pure function + RED/GREEN cycles · inline · DONE · 13 tests passing · commit: pending
-- `T2` — S6-S8, S9 · read-only backend service + GET API + integration tests · inline · commit: pending
+- `T1` — S1-S8 · domain pure function + RED/GREEN cycles · inline · DONE · 13 tests passing · commit: `67357d9`
+- `T2` — S6-S8, S9 · read-only backend service + GET API + integration tests · inline · DONE · 6 tests passing · commit: pending
 - `T3` — S1-S9 · frontend screen from OpenPencil design + component tests + repair pre-existing broken imports · inline · commit: pending
 - `T4` — S1-S9 · evidence docs, acceptance matrix, TDD log, browser validation report · inline · commit: pending
 
@@ -32,3 +32,5 @@ Route evidence: mapping delegated to read-only explorer (`ses_de0730cf4ffesMkQbo
 **L3** (2026-11-27): Línea base observada en `frontend/`: `npm test -- --run` → `No test files found, exiting with code 1` (0 tests); `npm run typecheck` → exit 2 con `app/alumnos/page.tsx(18,48): error TS2307: Cannot find module '@/features/evaluations/services/evaluations.service'`, `app/alumnos/page.tsx(67,32): error TS7006`, `app/page.tsx(2,28): error TS2307: Cannot find module '@/features/status/components/status-card'`; `npm run lint` → exit 0. Sin tests preexistentes que conservar. La reparación de los dos imports rotos es necesaria para que typecheck/build pasen y se incluye en T3.
 
 **L4** (2026-11-27): T1 cerrado. `frontend/features/evaluations/domain/academic-condition.test.ts` tiene 13 casos; ciclos con RED observado: C1 (S1, exit 1 → GREEN exit 0), C2 (S2, 1 failed + 1 passed → 2 passed), C3 (S3, 1 failed + 2 passed → 3 passed), C7 (S7, 2 failed + 7 passed → 10 passed; luego se agregó el caso `[]`), C8 (S8, 2 failed + 11 passed → 13 passed). C4/C5/C6 (S4, S5, S6) se escribieron primero pero pasaron en la primera ejecución (7/7): no hubo RED observable porque los umbrales y la media ya estaban generalizados en C2/C3; no se fabricó una regresión artificial. Refactor en C7 (guardas de PENDIENTE) y C8 (type guard + `InvalidGradeError`). Evidencia cruda en `docs/implementation/HU-notas/evidence/logs/tdd-runs.log`. Typecheck sigue con los 3 errores preexistentes de L3, que se reparan en T3.
+
+**L5** (2026-11-27): T2 cerrado. Se agregaron `evaluations-report.ts` (pure builder con `buildAcademicConditionReport` y schema Zod), `evaluations.service.ts` (lectura real de Prisma, `getAcademicConditionReport` y `getStudentsWithEnrollmentCount`) y `app/api/evaluations/route.ts` (GET con validación 400 y error 500). RED observable en C1 (import faltante), C2 (servicio faltante) y C4 (route faltante); un GREEN intermedio falló porque `@next/env` omite `.env.local` con `NODE_ENV=test`, corregido en `tests/setup.ts` restaurando el descriptor original. S7 (PENDIENTE real) y S9 (listado real) pasaron en la primera ejecución: no se fabricó RED. Full suite: 4 archivos, 19 tests, exit 0. Lint: exit 0. Typecheck: queda únicamente el import roto preexistente de `status-card`, reservado para T3. Evidencia cruda: `docs/implementation/HU-notas/evidence/logs/t2-tdd-runs.log`.
