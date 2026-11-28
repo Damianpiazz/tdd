@@ -1,0 +1,34 @@
+# HU — Calcular la condición académica
+
+Branch: `feat/academic-seeders` · Delivery: work-unit commits on this feature branch (push/PR are user decisions) · Runner: `npm --prefix frontend test -- --run <file>` / `npm --prefix frontend run typecheck` / `npm --prefix frontend run lint`
+
+## Specs
+
+- **S1**: `✓ 8, 8 → PROMOCIONA`
+- **S2**: `✓ 5, 5 → REGULARIZA`
+- **S3**: `✓ 2, 3 → LIBRE`
+- **S4**: `✓ 6, 6 → PROMOCIONA`
+- **S5**: `✓ 4, 4 → REGULARIZA`
+- **S6**: `Con todas las evaluaciones calificadas, el promedio es la media aritmética de las notas.` La regla de cálculo no redondea antes de clasificar: `| Promedio | Condición |` / `| \`>= 6\` | PROMOCIONA |` / `| \`>= 4\` | REGULARIZA |` / `| \`< 4\` | LIBRE |`.
+- **S7**: `Si falta calificar alguna evaluación, la condición es PENDIENTE y no se calcula el promedio.` Incluye el caso sin calificaciones: `| Falta alguna nota | PENDIENTE |`.
+- **S8**: `Las calificaciones válidas van de 1 a 10, inclusive.` La entrada inválida no produce una condición definitiva.
+- **S9**: Los datos de la pantalla provienen del backend real; la interfaz sigue el layout/componentes del diseño existente en `docs/Pantallas.fig`, con las etiquetas y umbrales de `docs/HU.md` (decisión del usuario del 2026-11-27: `Solo HU.md`). Quedan fuera de alcance registro, modificación, duplicados, pertenencia a cursada y endpoints de escritura.
+
+## Tasks
+
+- `T1` — S1-S8 · domain pure function + RED/GREEN cycles · inline · DONE · 13 tests passing · commit: pending
+- `T2` — S6-S8, S9 · read-only backend service + GET API + integration tests · inline · commit: pending
+- `T3` — S1-S9 · frontend screen from OpenPencil design + component tests + repair pre-existing broken imports · inline · commit: pending
+- `T4` — S1-S9 · evidence docs, acceptance matrix, TDD log, browser validation report · inline · commit: pending
+
+Route evidence: mapping delegated to read-only explorer (`ses_de0730cf4ffesMkQbocLJHUyGq`); no writer trigger (single-threaded inline work, no parallel disjoint units, context backstop not reached); domain/backend/frontend writes stay inline. High-risk list: none fired (new files only, no existing public API changes, no data migration, no auth/concurrency changes); verification stays inline per tier, with a final full check.
+
+## Log
+
+**L1** (2026-11-27, user request, opening verbatim): `# Implementación de HU.md utilizando TDD estricto, OpenPencil y Playwright MCP` / `## 1. Objetivo` / `Implementar de extremo a extremo la Historia de Usuario documentada en HU.md, respetando todos sus criterios de aceptación y reglas de negocio.` El mensaje completo queda capturado por Engram en el prompt de esta sesión; sus secciones 4, 9, 10 y 13 rigen TDD estricto, comandos reales, evidencias persistidas e informe final.
+
+**L2** (2026-11-27): Contradicción detectada en Fase 0. `docs/HU.md` define 7 criterios de cálculo; el pedido describía además registro/duplicados/pertenencia/modificación; el diseño OpenPencil (`Casos por alumno`, nodos `0:262`, `0:570`, `0:878`, `0:1186`) usa `PROMOCIONA / APRUEBA / RECUPERA / NO APRUEBA`, columna `Peso` (30/40/30) y no tiene estado `PENDIENTE`. Pregunta formulada con las tres opciones completas. Respuesta del usuario, verbatim: `Solo HU.md`. Decisión: implementar únicamente los 7 criterios y la regla de calificaciones 1-10 de `docs/HU.md`; etiquetas y umbrales de la HU mandan sobre el diseño; sin endpoints de escritura.
+
+**L3** (2026-11-27): Línea base observada en `frontend/`: `npm test -- --run` → `No test files found, exiting with code 1` (0 tests); `npm run typecheck` → exit 2 con `app/alumnos/page.tsx(18,48): error TS2307: Cannot find module '@/features/evaluations/services/evaluations.service'`, `app/alumnos/page.tsx(67,32): error TS7006`, `app/page.tsx(2,28): error TS2307: Cannot find module '@/features/status/components/status-card'`; `npm run lint` → exit 0. Sin tests preexistentes que conservar. La reparación de los dos imports rotos es necesaria para que typecheck/build pasen y se incluye en T3.
+
+**L4** (2026-11-27): T1 cerrado. `frontend/features/evaluations/domain/academic-condition.test.ts` tiene 13 casos; ciclos con RED observado: C1 (S1, exit 1 → GREEN exit 0), C2 (S2, 1 failed + 1 passed → 2 passed), C3 (S3, 1 failed + 2 passed → 3 passed), C7 (S7, 2 failed + 7 passed → 10 passed; luego se agregó el caso `[]`), C8 (S8, 2 failed + 11 passed → 13 passed). C4/C5/C6 (S4, S5, S6) se escribieron primero pero pasaron en la primera ejecución (7/7): no hubo RED observable porque los umbrales y la media ya estaban generalizados en C2/C3; no se fabricó una regresión artificial. Refactor en C7 (guardas de PENDIENTE) y C8 (type guard + `InvalidGradeError`). Evidencia cruda en `docs/implementation/HU-notas/evidence/logs/tdd-runs.log`. Typecheck sigue con los 3 errores preexistentes de L3, que se reparan en T3.
